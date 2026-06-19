@@ -1,0 +1,130 @@
+@Metadata.layer: #CUSTOMER
+
+@UI.headerInfo: {
+  typeName:       'HAN Port',
+  typeNamePlural: 'HAN Ports',
+  title:          { type: #STANDARD, value: 'HanPortId'      },
+  description:    { type: #STANDARD, value: 'InstallationId' }
+}
+
+annotate entity ZC_HAN_PORT_R with
+{
+
+  @UI.facet: [
+    {
+      id:              'HanPortInfoFacet',
+      type:            #COLLECTION,
+      label:           'HAN Port Overview',
+      position:        10
+    },
+    {
+      id:              'GeneralInfoGroup',
+      type:            #FIELDGROUP_REFERENCE,
+      targetQualifier: 'GeneralInfo',
+      label:           'General Information',
+      parentId:        'HanPortInfoFacet',
+      position:        10
+    },
+    {
+      id:              'StatusGroup',
+      type:            #FIELDGROUP_REFERENCE,
+      targetQualifier: 'StatusInfo',
+      label:           'Status & Timestamps',
+      parentId:        'HanPortInfoFacet',
+      position:        20
+    },
+    {
+      id:              'AuditGroup',
+      type:            #FIELDGROUP_REFERENCE,
+      targetQualifier: 'AuditInfo',
+      label:           'Audit Information',
+      parentId:        'HanPortInfoFacet',
+      position:        30
+    }
+  ]
+
+  @UI.lineItem: [
+    { position: 10, label: 'HAN Port ID', importance: #HIGH },
+    { type: #FOR_ACTION, dataAction: 'activate',
+      label: 'Activate',   position: 70, emphasized: true },
+    { type: #FOR_ACTION, dataAction: 'deactivate',
+      label: 'Deactivate', position: 80 }
+  ]
+  @UI.identification:  [ { position: 10, label: 'HAN Port ID' } ]
+  @UI.fieldGroup: [ { qualifier: 'GeneralInfo', position: 10, label: 'HAN Port ID' } ]
+  @UI.selectionField: [ { position: 10 } ]
+  HanPortId;
+
+  @UI.lineItem:       [ { position: 20, label: 'Installation ID', importance: #HIGH } ]
+  @UI.identification: [ { position: 20, label: 'Installation ID' } ]
+  @UI.fieldGroup: [ { qualifier: 'GeneralInfo', position: 20, label: 'Installation ID' } ]
+  @UI.selectionField: [ { position: 20 } ]
+  InstallationId;
+
+  @UI.lineItem:       [ { position: 30, label: 'Device ID', importance: #MEDIUM } ]
+  @UI.identification: [ { position: 30, label: 'Device / Meter ID' } ]
+  @UI.fieldGroup: [ { qualifier: 'GeneralInfo', position: 30, label: 'Device ID' } ]
+  DeviceId;
+
+  @UI.lineItem:       [ { position: 40, label: 'Premises ID', importance: #MEDIUM } ]
+  @UI.identification: [ { position: 40, label: 'Premises ID' } ]
+  @UI.fieldGroup: [ { qualifier: 'GeneralInfo', position: 40, label: 'Premises ID' } ]
+  PremisesId;
+
+  @UI.lineItem:       [ { position: 50, label: 'Business Partner', importance: #LOW } ]
+  @UI.identification: [ { position: 50, label: 'Business Partner' } ]
+  @UI.fieldGroup: [ { qualifier: 'GeneralInfo', position: 50, label: 'Business Partner' } ]
+  @UI.selectionField: [ { position: 40 } ]
+  BusinessPartner;
+
+  @UI.lineItem: [
+    { position: 60, label: 'HAN Status', importance: #HIGH,
+      criticality: 'StatusCriticality',
+      criticalityRepresentation: #WITH_ICON }
+  ]
+  @UI.identification: [
+    { position: 60, label: 'HAN Status',
+      criticality: 'StatusCriticality',
+      criticalityRepresentation: #WITH_ICON },
+    { type: #FOR_ACTION, dataAction: 'activate',
+      label: 'Activate HAN Port',   emphasized: true },
+    { type: #FOR_ACTION, dataAction: 'deactivate',
+      label: 'Deactivate HAN Port' }
+  ]
+  @UI.fieldGroup: [
+    { qualifier: 'StatusInfo', position: 10, label: 'HAN Status',
+      criticality: 'StatusCriticality',
+      criticalityRepresentation: #WITH_ICON }
+  ]
+  @UI.selectionField: [ { position: 30 } ]
+  HanStatus;
+
+  @UI.identification: [ { position: 70, label: 'Activated At' } ]
+  @UI.fieldGroup: [ { qualifier: 'StatusInfo', position: 20, label: 'Activated At' } ]
+  ActivationDttm;
+
+  @UI.identification: [ { position: 75, label: 'Activated By' } ]
+  @UI.fieldGroup: [ { qualifier: 'StatusInfo', position: 30, label: 'Activated By' } ]
+  ActivatedBy;
+
+  @UI.identification: [ { position: 80, label: 'Deactivated At' } ]
+  @UI.fieldGroup: [ { qualifier: 'StatusInfo', position: 40, label: 'Deactivated At' } ]
+  DeactivationDttm;
+
+  @UI.identification: [ { position: 85, label: 'Deactivated By' } ]
+  @UI.fieldGroup: [ { qualifier: 'StatusInfo', position: 50, label: 'Deactivated By' } ]
+  DeactivatedBy;
+
+  @UI.fieldGroup: [ { qualifier: 'AuditInfo', position: 10, label: 'Created By' } ]
+  CreatedBy;
+
+  @UI.fieldGroup: [ { qualifier: 'AuditInfo', position: 20, label: 'Created At' } ]
+  CreatedAt;
+
+  @UI.fieldGroup: [ { qualifier: 'AuditInfo', position: 30, label: 'Last Changed By' } ]
+  LastChangedBy;
+
+  @UI.fieldGroup: [ { qualifier: 'AuditInfo', position: 40, label: 'Last Changed At' } ]
+  LastChangedAt;
+
+}

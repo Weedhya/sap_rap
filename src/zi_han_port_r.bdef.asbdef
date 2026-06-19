@@ -1,0 +1,86 @@
+managed with additional save  implementation   in class zbp_i_han_port_r unique;
+strict ( 2 );
+with draft;
+
+define behavior for ZI_HAN_PORT_R alias HanPort
+persistent table zhan_port
+draft table zhan_port_dt
+lock master total etag LastChangedAt
+authorization master ( global )
+etag master LocalLastChangedAt
+{
+
+  create;
+  update;
+  delete;
+
+  draft action Edit;
+  draft action Activate;
+  draft action Discard;
+  draft action Resume;
+  draft determine action Prepare;
+
+  event HanPortActivated
+    parameter zhan_port_event_param;
+
+  event HanPortDeactivated
+    parameter zhan_port_event_param;
+
+  action  activate_han
+    result [1] $self;
+
+  action deactivate
+    result [1] $self;
+
+  field ( readonly )
+    HanPortId,
+    CreatedBy,
+    CreatedAt,
+    LastChangedBy,
+    LastChangedAt,
+    LocalLastChangedAt,
+    ActivatedBy,
+//    ActivatedAt,
+    DeactivatedBy,
+    DeactivationDttm,
+    ActivationDttm;
+
+  field ( mandatory : create )
+    InstallationId,
+    DeviceId,
+    PremisesId,
+    BusinessPartner;
+
+validation validateInstallation on save { create; update; }
+
+
+  validation validateStatus on save
+    { create; }
+
+
+  determination setDefaultStatus on modify
+    { create; }
+
+  determination setHanPortId on modify
+    { create; }
+//    field HanPortId;
+
+  mapping for zhan_port corresponding
+  {
+    HanPortId           = han_port_id;
+    InstallationId      = installation_id;
+    DeviceId            = device_id;
+    PremisesId          = premises_id;
+    BusinessPartner     = business_partner;
+    HanStatus           = han_status;
+    ActivationDttm      = activation_dttm;
+    DeactivationDttm    = deactivation_dttm;
+    ActivatedBy         = activated_by;
+    DeactivatedBy       = deactivated_by;
+    CreatedBy           = created_by;
+    CreatedAt           = created_at;
+    LastChangedBy       = last_changed_by;
+    LastChangedAt       = last_changed_at;
+    LocalLastChangedAt  = local_last_changed_at;
+  }
+}

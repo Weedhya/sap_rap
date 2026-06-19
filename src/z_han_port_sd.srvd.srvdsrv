@@ -1,0 +1,5 @@
+@EndUserText.label: 'Service Definition'
+define service Z_HAN_PORT_SD {
+  expose ZI_HAN_PORT_R;
+  expose ZC_HAN_PORT_R;
+}

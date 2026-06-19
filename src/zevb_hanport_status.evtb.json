@@ -1,0 +1,21 @@
+{
+  "formatVersion": "1",
+  "header": {
+    "description": "Hanport status",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "producerNamespace": "ztest",
+  "producer": "PF56633C4FE48936F4FE8CD0390D574FB",
+  "producerVersion": "0001",
+  "boName": "hanport",
+  "boOperation": "update",
+  "producerType": "ztest.hanport.update.v*",
+  "events": [
+    {
+      "eventVersion": "0001",
+      "entityName": "ZI_HAN_PORT_R",
+      "entityEventName": "HANPORTSTATUS"
+    }
+  ]
+}
